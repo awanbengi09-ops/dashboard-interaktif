@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awan Ultimate Pro Dashboard - 40+ Fitur & Sound Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.48/build/spline-viewer.js"></script>
+    <style>
+        :root {
+            --bg-deep: #030712;
+            --bg-surface: rgba(13, 18, 32, 0.88);
+            --bg-card: rgba(22, 29, 49, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.35);
+            --accent-cyan: #00f0ff;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-amber: #f59e0b;
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --sidebar-width: 290px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-deep);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.08) 0%, transparent 40%);
+        }
+
+        /* Auth Screen Overlay */
+        #authScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 7, 18, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            padding: 30px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        .auth-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .auth-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .auth-form-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .auth-form-group label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .auth-form-group input {
+            width: 100%;
+            background: rgba(10, 14, 26, 0.9);
+            border: 1px solid var(--border-glass);
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .auth-switch {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .auth-switch a {
+            color: var(--accent-cyan);
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+            z-index: 100;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 25px var(--primary-glow);
+            background: var(--bg-card);
+        }
+
+        .slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: var(--transition-smooth);
+        }
+
+        .slide-item {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            font-size: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 10;
+        }
+
+        .slider-container:hover .slider-btn { opacity: 1; }
+        .slider-btn.prev { left: 4px; }
+        .slider-btn.next { right: 4px; }
+        .slider-btn:hover { background: var(--primary); }
+
+        .upload-wrapper { margin-top: 6px; }
+        #file-input { display: none; }
+
+        .upload-label {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .profile-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .profile-status {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--accent-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-emerald);
+        }
+
+        .user-badge {
+            margin-top: 6px;
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 3px 10px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            border-radius: 12px;
+        }
+
+        /* Menu Navigasi */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-links button {
+            width: 100%;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links button:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+        }
+
+        .nav-links button.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(0, 240, 255, 0.1));
+            color: var(--accent-cyan);
+            font-weight: 600;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.15);
+        }
+
+        /* Konten Utama */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box-global {
+            flex: 1;
+            min-width: 200px;
+            max-width: 320px;
+            position: relative;
+        }
+
+        .search-box-global input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            padding: 10px 14px 10px 36px;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .search-box-global span {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .quick-actions-bar {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-icon-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .action-icon-btn:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .welcome-box {
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-text p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .live-clock-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            padding: 10px 18px;
+            border-radius: 14px;
+            text-align: right;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .live-clock {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .live-date {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            padding: 20px;
+            border-radius: 20px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(0, 240, 255, 0.05));
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 22px;
+        }
+
+        .quote-box p {
+            font-style: italic;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .quote-box span {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* 3D Spline Widget */
+        .robot-widget-card-fullscreen {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 18px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.12);
+            margin-bottom: 22px;
+        }
+
+        .showcase-humanoid-box-large {
+            width: 100%;
+            height: 380px;
+            background: radial-gradient(circle at center, #0c1a2d 0%, #030712 100%);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+        }
+
+        spline-viewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .humanoid-status-tag {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.72rem;
+            color: var(--accent-cyan);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            background: rgba(3, 7, 18, 0.85);
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Task Manager */
+        .task-input-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        .task-input-box input, .task-input-box select {
+            background: rgba(10, 14, 26, 0.8);
+            border: 1px solid var(--border-glass);
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .task-input-box input { flex: 1; }
+
+        .task-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .task-list {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .task-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            padding: 10px 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .timer-display {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            text-align: center;
+            margin: 12px 0;
+            letter-spacing: 2px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-mini {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-mini:hover { background: var(--primary); color: white; }
+
+        .quick-note-area {
+            width: 100%;
+            height: 100px;
+            background: rgba(10, 14, 26, 0.8);
+            border: 1px solid var(--border-glass);
+            padding: 10px;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.85rem;
+            resize: none;
+            outline: none;
+            margin-top: 8px;
+        }
+
+        /* Kalkulator */
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .calc-screen {
+            width: 100%;
+            background: rgba(3, 7, 18, 0.9);
+            border: 1px solid var(--border-glass);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-family: monospace;
+            color: var(--accent-cyan);
+            text-align: right;
+            margin-bottom: 8px;
+            overflow-x: auto;
+        }
+
+        .calc-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .calc-btn:hover { background: var(--primary); color: white; }
+        .calc-btn.op { background: rgba(99, 102, 241, 0.2); color: var(--accent-cyan); }
+        .calc-btn.eq { background: var(--accent-emerald); color: white; grid-column: span 2; }
+
+        /* Game Styles & Mobile Touch Layout */
+        .game-canvas-box {
+            width: 100%;
+            height: 240px;
+            background: #060913;
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            touch-action: none;
+        }
+
+        .mobile-game-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .mobile-ctrl-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* Tic Tac Toe Grid */
+        .tictactoe-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            max-width: 240px;
+            margin: 15px auto;
+        }
+
+        .ttt-cell {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Galeri Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .gallery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .gallery-img-box {
+            width: 100%;
+            height: 110px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #111827;
+            margin-bottom: 8px;
+        }
+
+        .gallery-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-upload-btn {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 6px;
+            font-size: 0.7rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 520px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            background: rgba(10, 14, 26, 0.8);
+            border: 1px solid var(--border-glass);
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: inherit;
+            outline: none;
+            font-size: 0.85rem;
+        }
+
+        .save-settings-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1e293b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--accent-cyan);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 1000;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; max-height: none; }
+            .main-content { padding: 15px; }
+            .welcome-box { flex-direction: column; align-items: flex-start; }
+            .live-clock-card { text-align: left; width: 100%; }
+            .showcase-humanoid-box-large { height: 280px; }
+        }
+    
+        /* ===== 10 FITUR TAMBAHAN ===== */
+        body.light-mode {
+            --bg-deep:#eef2ff;
+            --bg-surface:rgba(255,255,255,.88);
+            --bg-card:rgba(255,255,255,.78);
+            --border-glass:rgba(15,23,42,.12);
+            --text-main:#0f172a;
+            --text-muted:#475569;
+            background-image:
+                radial-gradient(circle at 10% 20%,rgba(99,102,241,.15),transparent 40%),
+                radial-gradient(circle at 90% 80%,rgba(0,180,220,.10),transparent 40%);
+        }
+        body.light-mode .calc-screen,
+        body.light-mode .game-canvas-box,
+        body.light-mode .showcase-humanoid-box-large {
+            background:#e2e8f0;
+        }
+        body.light-mode .auth-screen { color:#0f172a; }
+
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY LOGIN / REGISTER INTERNAL -->
+    <div id="authScreen">
+        <div class="auth-card" id="loginCard">
+            <h2>🔑 Masuk Akun Internal</h2>
+            <p>Akses dashboard pribadi Anda di perangkat ini.</p>
+            <div class="auth-form-group">
+                <label>Username</label>
+                <input type="text" id="loginUser" placeholder="Masukkan username...">
+            </div>
+            <div class="auth-form-group">
+                <label>Password</label>
+                <input type="password" id="loginPass" placeholder="Masukkan password...">
+            </div>
+            <button class="auth-btn" onclick="handleLogin()">MASUK DASHBOARD</button>
+            <div class="auth-switch">
+                Belum punya akun? <a onclick="toggleAuthMode('register')">Daftar di sini</a>
+            </div>
+        </div>
+
+        <div class="auth-card" id="registerCard" style="display: none;">
+            <h2>✨ Buat Akun Baru</h2>
+            <p>Daftar akun internal baru secara instan di HP.</p>
+            <div class="auth-form-group">
+                <label>Username Baru</label>
+                <input type="text" id="regUser" placeholder="Buat username...">
+            </div>
+            <div class="auth-form-group">
+                <label>Password Baru</label>
+                <input type="password" id="regPass" placeholder="Buat password...">
+            </div>
+            <button class="auth-btn" onclick="handleRegister()">DAFTAR SEKARANG</button>
+            <div class="auth-switch">
+                Sudah punya akun? <a onclick="toggleAuthMode('login')">Masuk di sini</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="slider-container">
+                <button class="slider-btn prev" onclick="moveSlide(-1)">❮</button>
+                <div class="slider-track" id="sliderTrack"></div>
+                <button class="slider-btn next" onclick="moveSlide(1)">❯</button>
+            </div>
+
+            <div class="upload-wrapper">
+                <label for="file-input" class="upload-label">Ganti Foto Slot Ini</label>
+                <input type="file" id="file-input" accept="image/*" onchange="uploadSidebarPhoto(event)">
+                <div id="slotIndicator" style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px;">Slot Aktif: Slot 1 / 12</div>
+            </div>
+
+            <div class="profile-name" id="displayProfileName">Awan Suka Mira</div>
+            <div class="profile-status">
+                <span class="status-dot"></span> <span id="displayStatusText">Online & Ready</span>
+            </div>
+            <div class="user-badge" id="userBadgeLevel">👑 Akun Internal Pro</div>
+        </div>
+
+        <!-- Menu Navigasi 30+ Fitur -->
+        <div class="nav-links">
+            <button class="active" onclick="switchTab('beranda', this)">📊 Beranda Utama</button>
+            <button onclick="switchTab('aktivitas', this)">⚡ Task & Produktivitas</button>
+            <button onclick="switchTab('utilitas', this)">🛠️ Kalkulator & Utilitas</button>
+            <button onclick="switchTab('keuangan', this)">💰 Pencatat Keuangan</button>
+            <button onclick="switchTab('alatbaru', this)">✨ Tools & Media AI</button>
+            <button onclick="switchTab('cuaca', this)">🌤️ Stasiun BMKG Cuaca</button>
+            <button onclick="switchTab('game', this)">🎮 Game T-Rex Offline</button>
+            <button onclick="switchTab('gamenew1', this)">⭐ Game Tangkap Bintang</button>
+            <button onclick="switchTab('gamenew2', this)">❌ Tic-Tac-Toe AI</button>
+            <button onclick="switchTab('koleksi', this)">📂 Koleksi Galeri (12)</button>
+            <button onclick="switchTab('logsystem', this)">📜 Log & Riwayat</button>
+            <button onclick="switchTab('pengaturan', this)">⚙️ Akun & Pengaturan</button>
+            <button onclick="switchTab('fiturtambahan', this)">🚀 10+ Fitur Tambahan</button>
+        </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- TOP BAR GLOBAL -->
+        <div class="topbar-header">
+            <div class="search-box-global">
+                <span>🔍</span>
+                <input type="text" id="globalSearchInput" placeholder="Cari menu, game, alat AI, atau keuangan..." oninput="handleGlobalSearch(this.value)">
+            </div>
+            <div class="quick-actions-bar">
+                <button class="action-icon-btn" title="Mode Fullscreen" onclick="toggleFullScreen()">🖵</button>
+                <button class="action-icon-btn" title="Putar/Jeda Musik Cyberpunk" onclick="toggleMusicPlayer()">🎵</button>
+                <button class="action-icon-btn" title="Suara Trink ON/OFF" onclick="toggleSound()">🔔</button>
+                <button class="action-icon-btn" title="Refresh Cache" onclick="location.reload()">🔄</button>
+            </div>
+        </div>
+
+        <!-- TAB 1: BERANDA UTAMA -->
+        <div id="beranda" class="tab-pane active">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1 id="welcomeGreeting">Halo, Awan Suka Mira ✨</h1>
+                    <p id="welcomeBio">Ultimate Dashboard Pro dengan 30+ fitur interaktif aktif.</p>
+                </div>
+                <div class="live-clock-card">
+                    <div class="live-clock" id="liveClock">00:00:00</div>
+                    <div class="live-date" id="liveDate">-</div>
+                </div>
+            </div>
+
+            <!-- Widget Quote -->
+            <div class="quote-box">
+                <p id="quoteText">"Kesuksesan bukanlah kunci kebahagiaan. Kebahagiaan adalah kunci kesuksesan."</p>
+                <span id="quoteAuthor">— Albert Schweitzer</span>
+            </div>
+
+            <!-- EMBED MODEL 3D SPLINE -->
+            <div class="robot-widget-card-fullscreen">
+                <div class="showcase-humanoid-box-large">
+                    <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"></spline-viewer>
+                    <div class="humanoid-status-tag">✨ Interactive Spline 3D Cyberpunk Scene</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>⛅ Cuaca Ringkas BMKG</h3>
+                    <p style="font-size: 1.15rem; font-weight:700; color: var(--accent-cyan); margin: 6px 0;">31°C — Cerah Berawan</p>
+                    <p>Wilayah: Jakarta Pusat. Kelembapan 58%. Aman dari cuaca ekstrem.</p>
+                </div>
+                <div class="card">
+                    <h3>⭐ Main Game Baru Cepat</h3>
+                    <p style="margin-bottom: 10px;">Coba Game Tangkap Bintang atau Tic-Tac-Toe langsung dari HP!</p>
+                    <button class="btn-mini" onclick="switchTab('gamenew1', document.querySelectorAll('.nav-links button')[7])">Buka Game Tangkap Bintang</button>
+                </div>
+                <div class="card">
+                    <h3>📝 Quick Notes Instan</h3>
+                    <textarea class="quick-note-area" id="quickNotesArea" placeholder="Tulis catatan cepat di sini..." oninput="saveQuickNotes()"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TASK & PRODUKTIVITAS -->
+        <div id="aktivitas" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Task & Manajemen Produktivitas ⚡</h1>
+                    <p>Atur daftar tugas lengkap dengan tingkat prioritas.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📝 Task Manager Canggih</h3>
+                    <div class="task-input-box">
+                        <input type="text" id="taskInput" placeholder="Tulis tugas baru..." onkeypress="if(event.key==='Enter') addNewTask()">
+                        <select id="taskPriority">
+                            <option value="Normal">Normal</option>
+                            <option value="Penting">Penting ⚡</option>
+                        </select>
+                        <button class="task-btn" onclick="addNewTask()">Tambah</button>
+                    </div>
+                    <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+                        <button class="btn-mini" onclick="filterTasks('all')">Semua</button>
+                        <button class="btn-mini" onclick="filterTasks('active')">Belum Selesai</button>
+                        <button class="btn-mini" onclick="filterTasks('completed')">Selesai</button>
+                    </div>
+                    <ul class="task-list" id="taskList"></ul>
+                </div>
+
+                <div class="card">
+                    <h3>⏱️ Pomodoro Focus Timer</h3>
+                    <div class="timer-display" id="pomodoroTimer">25:00</div>
+                    <div class="timer-controls">
+                        <button class="btn-mini" onclick="startPomodoro()">Mulai Fokus</button>
+                        <button class="btn-mini" onclick="pausePomodoro()">Jeda</button>
+                        <button class="btn-mini" onclick="resetPomodoro()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: KALKULATOR & UTILITAS -->
+        <div id="utilitas" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Kalkulator & Utilitas Sistem 🛠️</h1>
+                    <p>Alat hitung interaktif lengkap dengan Stopwatch dan Konverter Mata Uang.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🧮 Kalkulator Standar</h3>
+                    <div class="calc-screen" id="calcScreen">0</div>
+                    <div class="calculator-grid">
+                        <button class="calc-btn" onclick="calcClear()">C</button>
+                        <button class="calc-btn op" onclick="calcAppend('/')">÷</button>
+                        <button class="calc-btn op" onclick="calcAppend('*')">×</button>
+                        <button class="calc-btn op" onclick="calcAppend('-')">-</button>
+                        <button class="calc-btn" onclick="calcAppend('7')">7</button>
+                        <button class="calc-btn" onclick="calcAppend('8')">8</button>
+                        <button class="calc-btn" onclick="calcAppend('9')">9</button>
+                        <button class="calc-btn op" onclick="calcAppend('+')">+</button>
+                        <button class="calc-btn" onclick="calcAppend('4')">4</button>
+                        <button class="calc-btn" onclick="calcAppend('5')">5</button>
+                        <button class="calc-btn" onclick="calcAppend('6')">6</button>
+                        <button class="calc-btn" onclick="calcAppend('.')">.</button>
+                        <button class="calc-btn" onclick="calcAppend('1')">1</button>
+                        <button class="calc-btn" onclick="calcAppend('2')">2</button>
+                        <button class="calc-btn" onclick="calcAppend('3')">3</button>
+                        <button class="calc-btn eq" onclick="calcCalculate()">=</button>
+                        <button class="calc-btn" onclick="calcAppend('0')" style="grid-column: span 3;">0</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>⏱️ Stopwatch & Lap Time</h3>
+                    <div class="timer-display" id="stopwatchDisplay" style="font-size: 1.6rem;">00:00:00</div>
+                    <div class="timer-controls" style="margin-bottom: 10px;">
+                        <button class="btn-mini" onclick="startStopwatch()">Mulai</button>
+                        <button class="btn-mini" onclick="stopStopwatch()">Berhenti</button>
+                        <button class="btn-mini" onclick="lapStopwatch()">Putaran</button>
+                        <button class="btn-mini" onclick="resetStopwatch()">Reset</button>
+                    </div>
+                    <ul id="lapList" style="list-style: none; max-height: 80px; overflow-y: auto; font-size: 0.78rem; color: var(--text-muted);"></ul>
+                </div>
+
+                <div class="card">
+                    <h3>💱 Konverter Mata Uang Instan</h3>
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <label>Jumlah (IDR / Rupiah)</label>
+                        <input type="number" id="currencyInput" value="150000" oninput="convertCurrency()">
+                    </div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; font-size: 0.85rem;">
+                        <p>USD (Dolar): <span id="resUSD" style="color: var(--accent-cyan); font-weight: 700;">$0.00</span></p>
+                        <p style="margin-top: 4px;">EUR (Euro): <span id="resEUR" style="color: var(--accent-emerald); font-weight: 700;">€0.00</span></p>
+                        <p style="margin-top: 4px;">JPY (Yen): <span id="resJPY" style="color: var(--accent-amber); font-weight: 700;">¥0.00</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: PENCATAT KEUANGAN -->
+        <div id="keuangan" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Pencatat Keuangan Harian 💰</h1>
+                    <p>Kelola pemasukan dan pengeluaran harian dengan perhitungan saldo otomatis.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>➕ Tambah Transaksi Keuangan</h3>
+                    <div class="settings-form" style="max-width: 100%;">
+                        <div class="form-group">
+                            <label>Keterangan Transaksi</label>
+                            <input type="text" id="transTitle" placeholder="Contoh: Gaji Bulanan / Makan Siang">
+                        </div>
+                        <div class="form-group">
+                            <label>Jumlah Nominal (Rp)</label>
+                            <input type="number" id="transAmount" placeholder="50000">
+                        </div>
+                        <div class="form-group">
+                            <label>Tipe Transaksi</label>
+                            <select id="transType">
+                                <option value="income">Pemasukan (+)</option>
+                                <option value="expense">Pengeluaran (-)</option>
+                            </select>
+                        </div>
+                        <button class="save-settings-btn" onclick="addTransaction()">Simpan Transaksi</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Ringkasan Saldo & Riwayat</h3>
+                    <div style="background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border-glass);">
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Total Saldo Bersih Anda</p>
+                        <h2 id="totalBalanceDisplay" style="font-size: 1.6rem; color: var(--accent-cyan); margin-top: 4px;">Rp 0</h2>
+                    </div>
+                    <h4 style="font-size: 0.85rem; margin-bottom: 6px;">Daftar Riwayat Transaksi:</h4>
+                    <ul id="transList" style="list-style: none; max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: TOOLS & MEDIA AI -->
+        <div id="alatbaru" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Tools & Media AI Interaktif ✨</h1>
+                    <p>Fitur Text-to-Speech (Suara AI) dan Papan Gambar Mini Paint.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🔊 Text-to-Speech (Suara AI Pembaca)</h3>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label>Tulis teks yang ingin dibacakan:</label>
+                        <textarea id="ttsInput" class="quick-note-area" style="height: 80px;" placeholder="Ketik kalimat di sini, lalu klik tombol putar..."></textarea>
+                    </div>
+                    <button class="save-settings-btn" onclick="speakText()">Putar Suara AI</button>
+                </div>
+
+                <div class="card">
+                    <h3>🎨 Papan Gambar / Mini Paint</h3>
+                    <p style="font-size: 0.75rem; margin-bottom: 6px;">Coret-coret atau gambar langsung di bawah ini:</p>
+                    <canvas id="paintCanvas" width="260" height="130" style="background: #030712; border: 1px solid var(--border-glass); border-radius: 8px; cursor: crosshair; display: block; margin-bottom: 8px;"></canvas>
+                    <div style="display: flex; gap: 6px;">
+                        <button class="btn-mini" onclick="clearCanvas()" style="color: var(--accent-rose);">Bersihkan</button>
+                        <button class="btn-mini" onclick="changeBrushColor('#00f0ff')">Cyan</button>
+                        <button class="btn-mini" onclick="changeBrushColor('#10b981')">Emerald</button>
+                        <button class="btn-mini" onclick="changeBrushColor('#f59e0b')">Amber</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: RAMALAN CUACA BMKG -->
+        <div id="cuaca" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Stasiun Ramalan Cuaca Ala BMKG 🌤️</h1>
+                    <p>Pantauan kondisi meteorologi, suhu, arah angin, dan kelembapan secara real-time.</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(99, 102, 241, 0.05)); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 16px; padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; margin-bottom: 12px;">
+                    <div>
+                        <h2 style="font-size: 1.1rem; font-weight: 700;">DKI Jakarta & Sekitarnya</h2>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Sumber Data: BMKG</p>
+                    </div>
+                    <span style="background: rgba(0, 240, 255, 0.15); color: var(--accent-cyan); font-size: 0.68rem; font-weight: 700; padding: 3px 10px; border-radius: 10px; border: 1px solid rgba(0, 240, 255, 0.3);">LIVE</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                    <div style="background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <p style="font-size: 0.72rem; color: var(--text-muted);">Suhu Udara</p>
+                        <h3 style="font-size: 1.6rem; color: var(--accent-cyan); margin: 4px 0;">31°C</h3>
+                        <p style="font-size: 0.75rem;">Terasa seperti: 34°C</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <p style="font-size: 0.72rem; color: var(--text-muted);">Kelembapan</p>
+                        <h3 style="font-size: 1.4rem; color: var(--accent-emerald); margin: 4px 0;">58%</h3>
+                        <p style="font-size: 0.75rem;">Angin: 3.7 km/jam (Utara)</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 14px; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <p style="font-size: 0.72rem; color: var(--text-muted);">Peringatan Dini</p>
+                        <h3 style="font-size: 1rem; color: var(--text-main); margin: 4px 0;">Aman</h3>
+                        <p style="font-size: 0.75rem;">Tidak ada cuaca ekstrem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 7: GAME T-REX -->
+        <div id="game" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Game T-Rex Dino Offline 🦖</h1>
+                    <p>Tekan tombol Spasi untuk melompati rintangan kaktus!</p>
+                </div>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <h3>🦖 T-Rex Runner Simulator (Canvas Edition)</h3>
+                <p style="margin-bottom: 8px;">Skor: <span id="trexScore" style="font-weight: 800; color: var(--accent-cyan);">0</span> | Rekor: <span id="trexHighScore" style="font-weight: 800; color: var(--accent-emerald);">0</span></p>
+                <div class="game-canvas-box" id="trexContainer" style="background: #090d16; justify-content: center; align-items: center; padding: 0;">
+                    <canvas id="trexCanvas" width="480" height="200" style="display: block; cursor: pointer;"></canvas>
+                </div>
+                <div class="mobile-game-controls">
+                    <button class="mobile-ctrl-btn" onclick="jumpTrexGame()">⬆️ LOMPAT (SPACE)</button>
+                    <button class="btn-mini" onclick="resetTrexGame()" style="padding: 12px 18px;">🔄 MAIN ULANG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 8: GAME BARU 1 - TANGKAP BINTANG -->
+        <div id="gamenew1" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>⭐ Game Tangkap Bintang (NEW)</h1>
+                    <p>Gunakan tombol ◀ Panah Kiri dan Panah Kanan ▶ pada keyboard untuk menangkap bintang!</p>
+                </div>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <h3>✨ Star Catcher Arcade</h3>
+                <p style="margin-bottom: 8px;">Skor Tangkapan: <span id="starScore" style="font-weight: 800; color: var(--accent-amber);">0</span></p>
+                <div class="game-canvas-box" id="starGameBox" style="position: relative;">
+                    <div id="starPlayer" style="width: 50px; height: 16px; background: var(--primary); position: absolute; bottom: 6px; left: 120px; border-radius: 8px; box-shadow: 0 0 12px var(--primary);"></div>
+                    <div id="fallingStar" style="width: 20px; height: 20px; background: var(--accent-amber); position: absolute; top: 0px; left: 135px; border-radius: 50%; box-shadow: 0 0 12px var(--accent-amber);"></div>
+                </div>
+                <div class="mobile-game-controls">
+                    <button class="mobile-ctrl-btn" onclick="moveBasket(-35)">◀ KIRI</button>
+                    <button class="mobile-ctrl-btn" onclick="moveBasket(35)">KANAN ▶</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 9: GAME BARU 2 - TIC TAC TOE AI -->
+        <div id="gamenew2" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>❌ Tic-Tac-Toe AI (NEW)</h1>
+                    <p>Mainkan game klasik adu strategi melawan komputer langsung dari HP Anda!</p>
+                </div>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <h3>🤖 Player (X) vs Bot (O)</h3>
+                <p id="tttStatus" style="font-size: 0.88rem; color: var(--accent-cyan); margin-top: 6px;">Giliran Anda (X)</p>
+                <div class="tictactoe-board" id="tttBoard">
+                    <div class="ttt-cell" onclick="makeTTTMove(0)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(1)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(2)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(3)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(4)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(5)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(6)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(7)"></div>
+                    <div class="ttt-cell" onclick="makeTTTMove(8)"></div>
+                </div>
+                <button class="btn-mini" style="margin-top: 10px;" onclick="resetTTT()">Mulai Ulang</button>
+            </div>
+        </div>
+
+        <!-- TAB 10: KOLEKSI GALERI (12 SLOT) -->
+        <div id="koleksi" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Koleksi 12 Slot Foto Anda 📂</h1>
+                    <p>Kelola dan pasang foto avatar Anda dari Slot 1 sampai Slot 12.</p>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <!-- TAB 11: LOG & RIWAYAT -->
+        <div id="logsystem" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Log & Riwayat Aktivitas 📜</h1>
+                    <p>Pencatatan aktivitas dan riwayat tindakan yang Anda lakukan pada dashboard.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Aktivitas Sistem Terbaru</h3>
+                <div id="logContainer" style="font-size: 0.85rem; display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+                    <p><strong>[12:00]</strong> Sistem akun internal dimuat.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- TAB 13: 10 FITUR TAMBAHAN -->
+        <div id="fiturtambahan" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>🚀 10 Fitur Tambahan + Sound System</h1>
+                    <p>Fitur baru tersimpan di browser perangkat ini dan dapat dipakai offline setelah halaman terbuka.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🔊 1. Sound Center</h3>
+                    <p>Atur suara tombol, notifikasi, game, dan volume.</p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                        <button class="btn-mini" onclick="toggleSound()">🔊 Sound ON/OFF</button>
+                        <button class="btn-mini" onclick="testSound()">🔔 Tes Suara</button>
+                    </div>
+                    <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="0.5"
+                           oninput="setSoundVolume(this.value)" style="width:100%;margin-top:12px;">
+                    <p id="soundStatus" style="margin-top:6px;">Sound: ON • Volume 50%</p>
+                </div>
+
+                <div class="card">
+                    <h3>🌙 2. Mode Terang/Gelap</h3>
+                    <p>Ubah tampilan dashboard dengan satu tombol.</p>
+                    <button class="btn-mini" onclick="toggleLightMode()" style="margin-top:10px;">☀️ / 🌙 Ganti Mode</button>
+                </div>
+
+                <div class="card">
+                    <h3>⏰ 3. Alarm & Pengingat</h3>
+                    <input id="alarmTime" type="time" style="width:100%;margin-top:8px;background:rgba(10,14,26,.8);border:1px solid var(--border-glass);padding:10px;border-radius:10px;color:white;">
+                    <input id="alarmText" type="text" placeholder="Pesan alarm..." style="width:100%;margin-top:8px;background:rgba(10,14,26,.8);border:1px solid var(--border-glass);padding:10px;border-radius:10px;color:white;">
+                    <button class="btn-mini" onclick="setDashboardAlarm()" style="margin-top:8px;">Pasang Alarm</button>
+                    <p id="alarmStatus" style="margin-top:6px;">Belum ada alarm.</p>
+                </div>
+
+                <div class="card">
+                    <h3>⏳ 4. Countdown Custom</h3>
+                    <input id="countdownInput" type="number" min="1" value="60" placeholder="Detik"
+                           style="width:100%;margin-top:8px;background:rgba(10,14,26,.8);border:1px solid var(--border-glass);padding:10px;border-radius:10px;color:white;">
+                    <div class="timer-display" id="customCountdown">01:00</div>
+                    <div class="timer-controls">
+                        <button class="btn-mini" onclick="startCustomCountdown()">Mulai</button>
+                        <button class="btn-mini" onclick="stopCustomCountdown()">Stop</button>
+                        <button class="btn-mini" onclick="resetCustomCountdown()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔐 5. Password Generator</h3>
+                    <input id="generatedPassword" readonly value="Klik Generate"
+                           style="width:100%;margin-top:8px;background:rgba(10,14,26,.8);border:1px solid var(--border-glass);padding:10px;border-radius:10px;color:var(--accent-cyan);">
+                    <button class="btn-mini" onclick="generatePassword()" style="margin-top:8px;">Generate Password</button>
+                    <button class="btn-mini" onclick="copyGeneratedPassword()">📋 Salin</button>
+                </div>
+
+                <div class="card">
+                    <h3>📝 6. Word & Character Counter</h3>
+                    <textarea id="counterText" class="quick-note-area" style="height:100px;" oninput="updateTextCounter()" placeholder="Tulis teks..."></textarea>
+                    <p id="textCounterResult">0 kata • 0 karakter • 0 kalimat</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎨 7. Color Studio</h3>
+                    <input id="colorPicker" type="color" value="#6366f1" onchange="applyCustomColor(this.value)"
+                           style="width:100%;height:55px;margin-top:8px;border:none;border-radius:10px;">
+                    <p id="colorCode" style="margin-top:8px;color:var(--accent-cyan);">#6366F1</p>
+                </div>
+
+                <div class="card">
+                    <h3>🔔 8. Notification Center</h3>
+                    <p>Test notifikasi browser. Browser mungkin meminta izin terlebih dahulu.</p>
+                    <button class="btn-mini" onclick="requestBrowserNotification()" style="margin-top:10px;">Aktifkan Notifikasi</button>
+                    <button class="btn-mini" onclick="sendBrowserNotification()">Kirim Tes</button>
+                </div>
+
+                <div class="card">
+                    <h3>💾 9. Backup Data</h3>
+                    <p>Export data dashboard ke file JSON dan import kembali kapan saja.</p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                        <button class="btn-mini" onclick="exportDashboardData()">⬇️ Export</button>
+                        <label class="btn-mini" style="display:inline-block;">
+                            ⬆️ Import
+                            <input type="file" accept=".json,application/json" onchange="importDashboardData(event)" style="display:none;">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>⌨️ 10. Keyboard Shortcuts</h3>
+                    <p><b>Ctrl + K</b> = fokus pencarian<br>
+                       <b>Alt + 1</b> = Beranda<br>
+                       <b>Alt + 2</b> = Task<br>
+                       <b>Alt + 3</b> = Utilitas<br>
+                       <b>Alt + 0</b> = 10 fitur tambahan</p>
+                    <button class="btn-mini" onclick="showShortcutHelp()" style="margin-top:10px;">Lihat Shortcut</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 12: AKUN & PENGATURAN -->
+        <div id="pengaturan" class="tab-pane">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h1>Akun & Pengaturan Sistem ⚙️</h1>
+                    <p>Kelola akun internal Anda, ubah tema warna, atau keluar akun.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card" style="max-width: 550px;">
+                    <h3>🛠️ Konfigurasi Profil & Akun</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Nama Profil / Tampilan</label>
+                            <input type="text" id="settingNameInput">
+                        </div>
+                        <div class="form-group">
+                            <label>Status Kustom / Bio</label>
+                            <textarea id="settingBioInput" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Pilih Aksen Tema Warna</label>
+                            <select id="themeColorSelect" onchange="changeThemeColor(this.value)">
+                                <option value="#6366f1">Indigo Modern</option>
+                                <option value="#00f0ff">Cyber Cyan</option>
+                                <option value="#10b981">Emerald Green</option>
+                                <option value="#f59e0b">Amber Gold</option>
+                                <option value="#f43f5e">Rose Red</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="save-settings-btn" onclick="saveSettings()">Simpan Perubahan</button>
+                            <button class="secondary-btn" onclick="handleLogout()" style="color: var(--accent-rose);">Keluar Akun (Logout)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast">Notifikasi berhasil!</div>
+
+    <!-- JAVASCRIPT INTERNAL ACCOUNT & FEATURES -->
+    <script>
+        let activeUser = localStorage.getItem('activeUser') || null;
+
+        function checkAuthSession() {
+            const authScreen = document.getElementById('authScreen');
+            if(!activeUser) {
+                authScreen.style.display = 'flex';
+            } else {
+                authScreen.style.display = 'none';
+                loadUserData();
+            }
+        }
+
+        function toggleAuthMode(mode) {
+            if(mode === 'register') {
+                document.getElementById('loginCard').style.display = 'none';
+                document.getElementById('registerCard').style.display = 'block';
+            } else {
+                document.getElementById('loginCard').style.display = 'block';
+                document.getElementById('registerCard').style.display = 'none';
+            }
+        }
+
+        function handleRegister() {
+            const u = document.getElementById('regUser').value.trim();
+            const p = document.getElementById('regPass').value.trim();
+            if(!u || !p) {
+                alert("Username dan password tidak boleh kosong!");
+                return;
+            }
+            let users = JSON.parse(localStorage.getItem('internalUsers')) || {};
+            if(users[u]) {
+                alert("Username sudah terpakai! Gunakan yang lain.");
+                return;
+            }
+            users[u] = { password: p, profileName: u, profileBio: "Akun internal baru." };
+            localStorage.setItem('internalUsers', JSON.stringify(users));
+            playSuccessSound(); alert("Registrasi berhasil! Silakan masuk.");
+            toggleAuthMode('login');
+        }
+
+        function handleLogin() {
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value.trim();
+            let users = JSON.parse(localStorage.getItem('internalUsers')) || {};
+            
+            if(users[u] && users[u].password === p) {
+                localStorage.setItem('activeUser', u);
+                activeUser = u;
+                checkAuthSession();
+                playSuccessSound(); showToast(`Selamat datang kembali, ${u}!`);
+            } else {
+                alert("Username atau password salah!");
+            }
+        }
+
+        function handleLogout() {
+            if(confirm("Keluar dari akun ini?")) {
+                localStorage.removeItem('activeUser');
+                location.reload();
+            }
+        }
+
+        // Variabel Data User Aktif
+        let currentSlide = 0;
+        const totalSlides = 12;
+        let profileName = "Awan Suka Mira";
+        let profileBio = "Ultimate Dashboard Pro.";
+        let currentTheme = "#6366f1";
+        let photoSlots = [];
+        let tasks = [];
+        let transactions = [];
+
+        let defaultPhotos = [
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot1",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot2",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot3",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot4",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot5",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot6",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot7",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot8",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot9",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot10",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot11",
+            "https://api.dicebear.com/7.x/bottts/svg?seed=Slot12"
+        ];
+
+        function loadUserData() {
+            let uData = JSON.parse(localStorage.getItem(`userData_${activeUser}`)) || {};
+            profileName = uData.profileName || activeUser;
+            profileBio = uData.profileBio || "Akun internal mandiri.";
+            currentTheme = uData.themeColor || "#6366f1";
+            photoSlots = uData.photoSlots || defaultPhotos;
+            tasks = uData.tasks || [{ text: "Coba fitur akun internal di HP", completed: false, priority: "Normal" }];
+            transactions = uData.transactions || [{ title: "Saldo Awal", amount: 100000, type: "income" }];
+
+            initDashboard();
+        }
+
+        function saveUserData() {
+            if(!activeUser) return;
+            let uData = {
+                profileName, profileBio, themeColor: currentTheme, photoSlots, tasks, transactions
+            };
+            localStorage.setItem(`userData_${activeUser}`, JSON.stringify(uData));
+        }
+
+        let pomodoroTime = 1500;
+        let pomodoroInterval = null;
+        let isMusicPlaying = false;
+        let calcExpression = "";
+        let swSeconds = 0;
+        let swInterval = null;
+        let laps = [];
+
+        // --- GLOBAL KEYBOARD EVENT CONTROLLER ---
+        document.addEventListener('keydown', (e) => {
+            // Kontrol T-Rex pakai tombol Space
+            if(e.code === "Space" && document.getElementById('game').classList.contains('active')) {
+                e.preventDefault();
+                if(!gameRunning) resetTrexGame();
+                else jumpTrexGame();
+            }
+
+            // Kontrol Game Tangkap Bintang pakai Panah Kiri / Kanan
+            if(document.getElementById('gamenew1').classList.contains('active')) {
+                if(e.code === "ArrowLeft") {
+                    e.preventDefault();
+                    moveBasket(-35);
+                } else if(e.code === "ArrowRight") {
+                    e.preventDefault();
+                    moveBasket(35);
+                }
+            }
+        });
+
+        // --- GAME T-REX CANVAS ENGINE ---
+        let trexCanvas, trexCtx;
+        let trex = { x: 40, y: 140, width: 30, height: 35, vy: 0, gravity: 0.6, jumpPower: -10, grounded: true };
+        let obstacles = [];
+        let gameScore = 0;
+        let highScore = 0;
+        let gameRunning = false;
+        let obstacleTimer = 0;
+
+        function initTrexGame() {
+            trexCanvas = document.getElementById('trexCanvas');
+            if(!trexCanvas) return;
+            trexCtx = trexCanvas.getContext('2d');
+            
+            trexCanvas.addEventListener('click', () => {
+                if(!gameRunning) resetTrexGame();
+                else jumpTrexGame();
+            });
+
+            resetTrexGame();
+            requestAnimationFrame(trexGameLoop);
+        }
+
+        function resetTrexGame() {
+            trex.y = 140;
+            trex.vy = 0;
+            trex.grounded = true;
+            obstacles = [];
+            gameScore = 0;
+            obstacleTimer = 0;
+            gameRunning = true;
+        }
+
+        function jumpTrexGame() {
+            if (trex.grounded && gameRunning) {
+                trex.vy = trex.jumpPower;
+                trex.grounded = false;
+            }
+        }
+
+        function trexGameLoop() {
+            if(document.getElementById('game').classList.contains('active') && trexCtx) {
+                trexCtx.clearRect(0, 0, trexCanvas.width, trexCanvas.height);
+
+                // Gambar Garis Tanah
+                trexCtx.strokeStyle = "#94a3b8";
+                trexCtx.lineWidth = 2;
+                trexCtx.beginPath();
+                trexCtx.moveTo(0, 175);
+                trexCtx.lineTo(480, 175);
+                trexCtx.stroke();
+
+                if(gameRunning) {
+                    // Update Dino Physics
+                    trex.vy += trex.gravity;
+                    trex.y += trex.vy;
+                    if(trex.y >= 140) {
+                        trex.y = 140;
+                        trex.vy = 0;
+                        trex.grounded = true;
+                    }
+
+                    // Spawn Kaktus Obstacles
+                    obstacleTimer++;
+                    if(obstacleTimer > 90 + Math.random() * 50) {
+                        let cactusType = Math.random() > 0.5 ? 1 : 2; 
+                        obstacles.push({
+                            x: 480,
+                            y: cactusType === 1 ? 140 : 130,
+                            width: cactusType === 1 ? 18 : 24,
+                            height: cactusType === 1 ? 35 : 45
+                        });
+                        obstacleTimer = 0;
+                    }
+
+                    // Update & Gambar Kaktus
+                    for(let i = obstacles.length - 1; i >= 0; i--) {
+                        obstacles[i].x -= 4.5;
+
+                        trexCtx.fillStyle = "#10b981";
+                        trexCtx.fillRect(obstacles[i].x, obstacles[i].y, obstacles[i].width, obstacles[i].height);
+                        trexCtx.fillStyle = "#030712";
+                        trexCtx.fillRect(obstacles[i].x + 4, obstacles[i].y + 6, 2, 8);
+
+                        // Cek Tabrakan (Collision Detection)
+                        if(
+                            trex.x < obstacles[i].x + obstacles[i].width &&
+                            trex.x + trex.width > obstacles[i].x &&
+                            trex.y < obstacles[i].y + obstacles[i].height &&
+                            trex.y + trex.height > obstacles[i].y
+                        ) {
+                            gameRunning = false;
+                            if(gameScore > highScore) highScore = gameScore;
+                        }
+
+                        if(obstacles[i].x < -30) {
+                            obstacles.splice(i, 1);
+                            gameScore += 10;
+                        }
+                    }
+
+                    document.getElementById('trexScore').innerText = gameScore;
+                    document.getElementById('trexHighScore').innerText = highScore;
+                } else {
+                    trexCtx.fillStyle = "#f43f5e";
+                    trexCtx.font = "bold 20px 'Plus Jakarta Sans', sans-serif";
+                    trexCtx.textAlign = "center";
+                    trexCtx.fillText("GAME OVER - Klik untuk Main Lagi", trexCanvas.width / 2, 80);
+                }
+
+                // Gambar Dino T-Rex
+                trexCtx.fillStyle = "#00f0ff";
+                trexCtx.fillRect(trex.x, trex.y, trex.width, trex.height);
+                trexCtx.fillRect(trex.x + 16, trex.y - 10, 18, 16);
+                trexCtx.fillStyle = "#030712";
+                trexCtx.fillRect(trex.x + 26, trex.y - 5, 3, 3);
+            }
+            requestAnimationFrame(trexGameLoop);
+        }
+        // ----------------------------------------
+
+        let starScore = 0;
+        let basketX = 120;
+        let starX = 135;
+        let starY = 0;
+        let tttBoardState = ["", "", "", "", "", "", "", "", ""];
+        let tttGameActive = true;
+        let isDrawing = false;
+        let brushColor = "#00f0ff";
+
+        const quotes = [
+            { text: "Kesuksesan bukanlah kunci kebahagiaan. Kebahagiaan adalah kunci kesuksesan.", author: "Albert Schweitzer" },
+            { text: "Lakukan apa yang bisa kamu lakukan dengan apa yang kamu miliki.", author: "Teddy Roosevelt" },
+            { text: "Masa depan milik mereka yang menyiapkan hari ini.", author: "Malcolm X" }
+        ];
+
+        function initDashboard() {
+            document.getElementById('displayProfileName').innerText = profileName;
+            document.getElementById('welcomeGreeting').innerText = `Halo, ${profileName} ✨`;
+            document.getElementById('welcomeBio').innerText = profileBio;
+            document.getElementById('settingNameInput').value = profileName;
+            document.getElementById('settingBioInput').value = profileBio;
+            document.getElementById('quickNotesArea').value = localStorage.getItem(`quickNotes_${activeUser}`) || "";
+            
+            changeThemeColor(currentTheme, false);
+            setRandomQuote();
+            initSlider();
+            renderGallery();
+            renderTasks();
+            renderTransactions();
+            convertCurrency();
+            initPaintCanvas();
+            initTrexGame();
+            startStarGameLoop();
+        }
+
+        function setRandomQuote() {
+            const q = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quoteText').innerText = `"${q.text}"`;
+            document.getElementById('quoteAuthor').innerText = `— ${q.author}`;
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const clockEl = document.getElementById('liveClock');
+            if (clockEl) clockEl.innerText = `${hours}:${minutes}:${seconds}`;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateEl = document.getElementById('liveDate');
+            if (dateEl) dateEl.innerText = now.toLocaleDateString('id-ID', options);
+        }
+        setInterval(updateClock, 1000);
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        function addSystemLog(text) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            const logContainer = document.getElementById('logContainer');
+            if(logContainer) {
+                const p = document.createElement('p');
+                p.innerHTML = `<strong>[${timeStr}]</strong> ${text}`;
+                logContainer.prepend(p);
+            }
+        }
+
+        // Kalkulator
+        function calcClear() {
+            calcExpression = "";
+            document.getElementById('calcScreen').innerText = "0";
+        }
+        function calcAppend(val) {
+            calcExpression += val;
+            document.getElementById('calcScreen').innerText = calcExpression;
+        }
+        function calcCalculate() {
+            try {
+                let res = eval(calcExpression);
+                document.getElementById('calcScreen').innerText = res;
+                calcExpression = String(res);
+            } catch(e) {
+                document.getElementById('calcScreen').innerText = "Error";
+                calcExpression = "";
+            }
+        }
+
+        // Stopwatch
+        function startStopwatch() {
+            if(swInterval) return;
+            swInterval = setInterval(() => {
+                swSeconds++;
+                let m = String(Math.floor(swSeconds / 60)).padStart(2, '0');
+                let s = String(swSeconds % 60).padStart(2, '0');
+                let ms = String(Math.floor(performance.now() % 100)).padStart(2, '0');
+                document.getElementById('stopwatchDisplay').innerText = `${m}:${s}:${ms}`;
+            }, 100);
+        }
+        function stopStopwatch() {
+            clearInterval(swInterval);
+            swInterval = null;
+        }
+        function lapStopwatch() {
+            let currentText = document.getElementById('stopwatchDisplay').innerText;
+            laps.unshift(currentText);
+            const lapList = document.getElementById('lapList');
+            if(lapList) {
+                lapList.innerHTML = laps.map(l => `<li>Putaran: ${l}</li>`).join('');
+            }
+        }
+        function resetStopwatch() {
+            stopStopwatch();
+            swSeconds = 0;
+            laps = [];
+            document.getElementById('stopwatchDisplay').innerText = "00:00:00";
+            document.getElementById('lapList').innerHTML = "";
+        }
+
+        // Currency Converter
+        function convertCurrency() {
+            let val = parseFloat(document.getElementById('currencyInput').value) || 0;
+            document.getElementById('resUSD').innerText = `$${(val / 15500).toFixed(2)}`;
+            document.getElementById('resEUR').innerText = `€${(val / 16800).toFixed(2)}`;
+            document.getElementById('resJPY').innerText = `¥${(val / 105).toFixed(0)}`;
+        }
+
+        // Financial Tracker
+        function renderTransactions() {
+            const list = document.getElementById('transList');
+            const totalDisplay = document.getElementById('totalBalanceDisplay');
+            if(!list || !totalDisplay) return;
+            list.innerHTML = '';
+            let total = 0;
+
+            transactions.forEach((t, index) => {
+                let amt = parseFloat(t.amount);
+                if(t.type === 'income') total += amt;
+                else total -= amt;
+
+                list.innerHTML += `
+                    <li style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem;">
+                        <span>${t.title}</span>
+                        <div>
+                            <span style="color: ${t.type==='income'?'var(--accent-emerald)':'var(--accent-rose)'}; font-weight:700;">${t.type==='income'?'+':'-'}Rp ${amt.toLocaleString()}</span>
+                            <button onclick="deleteTransaction(${index})" style="background:transparent; border:none; color:var(--text-muted); margin-left:8px; cursor:pointer;">×</button>
+                        </div>
+                    </li>
+                `;
+            });
+            totalDisplay.innerText = `Rp ${total.toLocaleString()}`;
+            saveUserData();
+        }
+
+        function addTransaction() {
+            const title = document.getElementById('transTitle').value.trim();
+            const amount = parseFloat(document.getElementById('transAmount').value);
+            const type = document.getElementById('transType').value;
+
+            if(title && !isNaN(amount)) {
+                transactions.push({ title, amount, type });
+                document.getElementById('transTitle').value = '';
+                document.getElementById('transAmount').value = '';
+                renderTransactions();
+                showToast("Transaksi berhasil dicatat!");
+            }
+        }
+
+        function deleteTransaction(index) {
+            transactions.splice(index, 1);
+            renderTransactions();
+        }
+
+        // Text-to-Speech
+        function speakText() {
+            const text = document.getElementById('ttsInput').value.trim();
+            if(text && 'speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                window.speechSynthesis.speak(utterance);
+                showToast("Memutar suara AI pembaca teks...");
+            } else {
+                alert("Browser Anda tidak mendukung Text-to-Speech.");
+            }
+        }
+
+        // Paint Canvas
+        function initPaintCanvas() {
+            const canvas = document.getElementById('paintCanvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.strokeStyle = brushColor;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; let pos = getPos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); });
+            canvas.addEventListener('mousemove', (e) => { if(!isDrawing) return; let pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); });
+            canvas.addEventListener('mouseup', () => { isDrawing = false; });
+
+            canvas.addEventListener('touchstart', (e) => { isDrawing = true; let pos = getPos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); e.preventDefault(); });
+            canvas.addEventListener('touchmove', (e) => { if(!isDrawing) return; let pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); e.preventDefault(); });
+            canvas.addEventListener('touchend', () => { isDrawing = false; });
+        }
+        function clearCanvas() {
+            const canvas = document.getElementById('paintCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        function changeBrushColor(color) {
+            brushColor = color;
+            const canvas = document.getElementById('paintCanvas');
+            if(canvas) canvas.getContext('2d').strokeStyle = color;
+            showToast(`Warna kuas diubah`);
+        }
+
+        // GAME 1: Star Catcher Logic
+        function moveBasket(amount) {
+            basketX += amount;
+            if(basketX < 10) basketX = 10;
+            if(basketX > 220) basketX = 220;
+            const player = document.getElementById('starPlayer');
+            if(player) player.style.left = basketX + 'px';
+        }
+
+        function startStarGameLoop() {
+            setInterval(() => {
+                if(!document.getElementById('gamenew1').classList.contains('active')) return;
+                starY += 4;
+                if(starY > 200) {
+                    starY = 0;
+                    starX = Math.floor(Math.random() * 220) + 10;
+                }
+                if(starY >= 180 && starX >= basketX - 10 && starX <= basketX + 45) {
+                    starScore++;
+                    document.getElementById('starScore').innerText = starScore;
+                    starY = 0;
+                    starX = Math.floor(Math.random() * 220) + 10;
+                }
+                const starEl = document.getElementById('fallingStar');
+                if(starEl) {
+                    starEl.style.top = starY + 'px';
+                    starEl.style.left = starX + 'px';
+                }
+            }, 50);
+        }
+
+        // GAME 2: Tic-Tac-Toe AI
+        const winningCombinations = [
+            [0,1,2], [3,4,5], [6,7,8],
+            [0,3,6], [1,4,7], [2,5,8],
+            [0,4,8], [2,4,6]
+        ];
+
+        function makeTTTMove(index) {
+            if(!tttGameActive || tttBoardState[index] !== "") return;
+            tttBoardState[index] = "X";
+            updateTTTUI();
+
+            if(checkTTTWinner("X")) {
+                document.getElementById('tttStatus').innerText = "🎉 Anda Menang!";
+                tttGameActive = false;
+                return;
+            }
+            if(!tttBoardState.includes("")) {
+                document.getElementById('tttStatus').innerText = "Seri (Draw)!";
+                tttGameActive = false;
+                return;
+            }
+
+            document.getElementById('tttStatus').innerText = "Komputer Berpikir...";
+            setTimeout(() => {
+                let emptyCells = [];
+                tttBoardState.forEach((val, idx) => { if(val === "") emptyCells.push(idx); });
+                if(emptyCells.length > 0 && tttGameActive) {
+                    let aiChoice = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                    tttBoardState[aiChoice] = "O";
+                    updateTTTUI();
+                    if(checkTTTWinner("O")) {
+                        document.getElementById('tttStatus').innerText = "🤖 Komputer Menang!";
+                        tttGameActive = false;
+                    } else {
+                        document.getElementById('tttStatus').innerText = "Giliran Anda (X)";
+                    }
+                }
+            }, 400);
+        }
+
+        function checkTTTWinner(player) {
+            return winningCombinations.some(comb => {
+                return comb.every(idx => tttBoardState[idx] === player);
+            });
+        }
+
+        function updateTTTUI() {
+            const cells = document.querySelectorAll('.ttt-cell');
+            cells.forEach((cell, idx) => {
+                cell.innerText = tttBoardState[idx];
+                cell.style.color = tttBoardState[idx] === "X" ? "var(--accent-cyan)" : "var(--accent-rose)";
+            });
+        }
+
+        function resetTTT() {
+            tttBoardState = ["", "", "", "", "", "", "", "", ""];
+            tttGameActive = true;
+            document.getElementById('tttStatus').innerText = "Giliran Anda (X)";
+            updateTTTUI();
+        }
+
+        // Slider Foto
+        function initSlider() {
+            const sliderTrack = document.getElementById('sliderTrack');
+            if (!sliderTrack) return;
+            sliderTrack.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                sliderTrack.innerHTML += `<div class="slide-item"><img id="sidebar-img-${i}" src="${photoSlots[i]}" alt="Slot ${i+1}"></div>`;
+            }
+        }
+
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('active'));
+
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) targetTab.classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+            addSystemLog(`Membuka menu ${tabId}`);
+        }
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            updateSliderUI();
+        }
+
+        function updateSliderUI() {
+            const sliderTrack = document.getElementById('sliderTrack');
+            const slotIndicator = document.getElementById('slotIndicator');
+            if (sliderTrack) sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            if (slotIndicator) slotIndicator.innerText = `Slot Aktif: Slot ${currentSlide + 1} / 12`;
+        }
+
+        function uploadSidebarPhoto(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoSlots[currentSlide] = e.target.result;
+                    saveUserData();
+                    refreshAllImages();
+                    showToast(`Berhasil memperbarui Slot ${currentSlide + 1}!`);
+                }
+                reader.readAsDataURL(file);
+            }
+            event.target.value = '';
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                grid.innerHTML += `
+                    <div class="gallery-card">
+                        <div class="gallery-img-box"><img id="gallery-img-${i}" src="${photoSlots[i]}" alt="Slot ${i+1}"></div>
+                        <p style="font-size: 0.75rem; margin-bottom: 6px; font-weight:600;">Slot ${i+1}</p>
+                        <input type="file" id="file-slot-${i}" accept="image/*" style="display:none;" onchange="uploadSpecificPhoto(event, ${i})">
+                        <button class="gallery-upload-btn" onclick="document.getElementById('file-slot-${i}').click()">Ganti Foto</button>
+                    </div>
+                `;
+            }
+        }
+
+        function uploadSpecificPhoto(event, index) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoSlots[index] = e.target.result;
+                    saveUserData();
+                    refreshAllImages();
+                    showToast(`Berhasil memperbarui Slot ${index + 1}!`);
+                }
+                reader.readAsDataURL(file);
+            }
+            event.target.value = '';
+        }
+
+        function refreshAllImages() {
+            for (let i = 0; i < totalSlides; i++) {
+                const sideImg = document.getElementById(`sidebar-img-${i}`);
+                if (sideImg) sideImg.src = photoSlots[i];
+                const galImg = document.getElementById(`gallery-img-${i}`);
+                if (galImg) galImg.src = photoSlots[i];
+            }
+        }
+
+        // Task Manager
+        function renderTasks(filter = 'all') {
+            const list = document.getElementById('taskList');
+            if(!list) return;
+            list.innerHTML = '';
+            
+            tasks.forEach((task, index) => {
+                if(filter === 'active' && task.completed) return;
+                if(filter === 'completed' && !task.completed) return;
+
+                const li = document.createElement('li');
+                li.className = `task-item ${task.completed ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${index})">
+                        <span>${task.text} <small style="color:var(--accent-cyan);">[${task.priority}]</small></span>
+                    </div>
+                    <button onclick="removeTask(${index})" style="background:transparent; border:none; color: var(--accent-rose); cursor:pointer; font-weight:700;">Hapus</button>
+                `;
+                list.appendChild(li);
+            });
+            saveUserData();
+        }
+
+        function addNewTask() {
+            const input = document.getElementById('taskInput');
+            const priority = document.getElementById('taskPriority').value;
+            const text = input.value.trim();
+            if (text !== "") {
+                tasks.push({ text, completed: false, priority });
+                renderTasks();
+                input.value = '';
+                showToast("Tugas baru ditambahkan!");
+            }
+        }
+
+        function toggleTask(index) {
+            tasks[index].completed = !tasks[index].completed;
+            renderTasks();
+        }
+
+        function removeTask(index) {
+            tasks.splice(index, 1);
+            renderTasks();
+            showToast("Tugas dihapus.");
+        }
+
+        function filterTasks(type) {
+            renderTasks(type);
+        }
+
+        // Pomodoro
+        function startPomodoro() {
+            if(pomodoroInterval) return;
+            pomodoroInterval = setInterval(() => {
+                if(pomodoroTime > 0) {
+                    pomodoroTime--;
+                    let m = String(Math.floor(pomodoroTime / 60)).padStart(2, '0');
+                    let s = String(pomodoroTime % 60).padStart(2, '0');
+                    document.getElementById('pomodoroTimer').innerText = `${m}:${s}`;
+                } else {
+                    clearInterval(pomodoroInterval);
+                    pomodoroInterval = null;
+                    alert("Waktu Pomodoro selesai!");
+                }
+            }, 1000);
+            showToast("Pomodoro dimulai!");
+        }
+        function pausePomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroInterval = null;
+            showToast("Pomodoro dijeda.");
+        }
+        function resetPomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroInterval = null;
+            pomodoroTime = 1500;
+            document.getElementById('pomodoroTimer').innerText = "25:00";
+        }
+
+        function saveQuickNotes() {
+            localStorage.setItem(`quickNotes_${activeUser}`, document.getElementById('quickNotesArea').value);
+        }
+
+        function handleGlobalSearch(query) {
+            query = query.toLowerCase();
+            if(query.includes('bintang')) switchTab('gamenew1');
+            else if(query.includes('tic') || query.includes('toe')) switchTab('gamenew2');
+            else if(query.includes('trex')) switchTab('game');
+            else if(query.includes('cuaca') || query.includes('bmkg')) switchTab('cuaca');
+            else if(query.includes('kalkulator')) switchTab('utilitas');
+            else if(query.includes('keuangan')) switchTab('keuangan');
+            else if(query.includes('task')) switchTab('aktivitas');
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else if (document.exitFullscreen) document.exitFullscreen();
+        }
+
+        function toggleMusicPlayer() {
+            isMusicPlaying = !isMusicPlaying;
+            showToast(isMusicPlaying ? "Lo-Fi Player Aktif 🎵" : "Lo-Fi Player Dijeda.");
+        }
+
+        function changeThemeColor(color, save = true) {
+            document.documentElement.style.setProperty('--primary', color);
+            currentTheme = color;
+            if(save) {
+                saveUserData();
+                showToast("Tema warna diperbarui!");
+            }
+        }
+
+        function saveSettings() {
+            profileName = document.getElementById('settingNameInput').value.trim() || profileName;
+            profileBio = document.getElementById('settingBioInput').value.trim() || profileBio;
+            document.getElementById('displayProfileName').innerText = profileName;
+            document.getElementById('welcomeGreeting').innerText = `Halo, ${profileName} ✨`;
+            document.getElementById('welcomeBio').innerText = profileBio;
+            saveUserData();
+            showToast("Pengaturan disimpan!");
+        }
+
+
+        // =========================================================
+        // 10 FITUR TAMBAHAN + SOUND ENGINE
+        // =========================================================
+        let soundEnabled = localStorage.getItem('dashboardSound') !== 'off';
+        let soundVolume = parseFloat(localStorage.getItem('dashboardVolume') || '0.5');
+        let audioCtx = null;
+        let alarmTimer = null;
+        let customCountdownTimer = null;
+        let customCountdownValue = 60;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq=600, duration=.08, type='sine', volume=.12) {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(Math.max(0.001, volume * soundVolume), ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + duration);
+        }
+
+        function playSuccessSound() {
+            playTone(660,.08,'sine',.16);
+            setTimeout(()=>playTone(880,.12,'sine',.16),90);
+        }
+
+        function playErrorSound() {
+            playTone(180,.16,'sawtooth',.13);
+        }
+
+        function testSound() {
+            playSuccessSound();
+            showToast("🔊 Sound system aktif!");
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('dashboardSound', soundEnabled ? 'on' : 'off');
+            updateSoundUI();
+            if (soundEnabled) playSuccessSound();
+        }
+
+        function setSoundVolume(v) {
+            soundVolume = Number(v);
+            localStorage.setItem('dashboardVolume', soundVolume);
+            updateSoundUI();
+        }
+
+        function updateSoundUI() {
+            const el = document.getElementById('soundStatus');
+            if (el) el.innerText = `Sound: ${soundEnabled ? 'ON' : 'OFF'} • Volume ${Math.round(soundVolume*100)}%`;
+            const range = document.getElementById('volumeControl');
+            if (range) range.value = soundVolume;
+        }
+
+        // Suara klik universal untuk tombol dashboard
+        document.addEventListener('click', e => {
+            const clickable = e.target.closest('button,.btn-mini,.action-icon-btn,.mobile-ctrl-btn,.nav-links button,.upload-label,.gallery-upload-btn');
+            if (clickable && soundEnabled) {
+                playTrink();
+            }
+        }, true);
+
+        // Suara "trink" jernih setiap kali tombol/fitur ditekan.
+        function playTrink() {
+            const ctx = getAudioContext();
+            if (!ctx || !soundEnabled) return;
+
+            const now = ctx.currentTime;
+
+            // Nada utama
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(950, now);
+            osc.frequency.exponentialRampToValueAtTime(1450, now + 0.055);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.18 * soundVolume, now + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+
+            // Kilau nada kedua agar terdengar seperti "trink"
+            const osc2 = ctx.createOscillator();
+            const gain2 = ctx.createGain();
+            osc2.type = 'triangle';
+            osc2.frequency.value = 1850;
+            gain2.gain.setValueAtTime(0.0001, now);
+            gain2.gain.exponentialRampToValueAtTime(0.08 * soundVolume, now + 0.008);
+            gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+            osc2.connect(gain2);
+            gain2.connect(ctx.destination);
+            osc2.start(now);
+            osc2.stop(now + 0.1);
+        }
+
+        // Suara TTS yang sudah ada diperkuat
+        const originalSpeakText = window.speakText;
+        window.speakText = function() {
+            playTone(700,.08,'sine',.08);
+            return originalSpeakText ? originalSpeakText() : null;
+        };
+
+        // 2. Light / Dark
+        function toggleLightMode() {
+            document.body.classList.toggle('light-mode');
+            localStorage.setItem('lightMode', document.body.classList.contains('light-mode') ? 'on' : 'off');
+            playSuccessSound();
+            showToast(document.body.classList.contains('light-mode') ? "☀️ Mode terang" : "🌙 Mode gelap");
+        }
+
+        // 3. Alarm
+        function setDashboardAlarm() {
+            clearTimeout(alarmTimer);
+            const t = document.getElementById('alarmTime').value;
+            const msg = document.getElementById('alarmText').value.trim() || "Waktu alarm tiba!";
+            if (!t) return alert("Pilih jam alarm terlebih dahulu.");
+            const [h,m] = t.split(':').map(Number);
+            const now = new Date();
+            const target = new Date();
+            target.setHours(h,m,0,0);
+            if (target <= now) target.setDate(target.getDate()+1);
+            const delay = target-now;
+            alarmTimer = setTimeout(() => {
+                playSuccessSound(); playSuccessSound();
+                speakMessage(msg);
+                showToast("⏰ " + msg);
+                if (Notification.permission === 'granted') new Notification("Dashboard Alarm", {body:msg});
+            }, delay);
+            document.getElementById('alarmStatus').innerText = `Alarm aktif: ${t} — ${msg}`;
+            showToast(`⏰ Alarm dipasang untuk ${t}`);
+        }
+
+        function speakMessage(message) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(message);
+                u.lang='id-ID'; u.rate=.95;
+                speechSynthesis.speak(u);
+            }
+        }
+
+        // 4. Countdown
+        function renderCustomCountdown() {
+            const s = Math.max(0, customCountdownValue);
+            const mm = String(Math.floor(s/60)).padStart(2,'0');
+            const ss = String(s%60).padStart(2,'0');
+            const el = document.getElementById('customCountdown');
+            if(el) el.innerText = `${mm}:${ss}`;
+        }
+        function startCustomCountdown() {
+            if (customCountdownTimer) return;
+            if (customCountdownValue <= 0) customCountdownValue = Math.max(1, Number(document.getElementById('countdownInput').value)||60);
+            customCountdownTimer = setInterval(()=>{
+                customCountdownValue--;
+                renderCustomCountdown();
+                if(customCountdownValue<=0){
+                    clearInterval(customCountdownTimer); customCountdownTimer=null;
+                    playSuccessSound(); playSuccessSound();
+                    speakMessage("Waktu selesai.");
+                    showToast("⏳ Countdown selesai!");
+                }
+            },1000);
+            showToast("⏳ Countdown dimulai");
+        }
+        function stopCustomCountdown() {
+            clearInterval(customCountdownTimer); customCountdownTimer=null;
+            showToast("Countdown dijeda");
+        }
+        function resetCustomCountdown() {
+            stopCustomCountdown();
+            customCountdownValue=Math.max(1,Number(document.getElementById('countdownInput').value)||60);
+            renderCustomCountdown();
+        }
+
+        // 5. Password generator
+        function generatePassword() {
+            const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+            let p="";
+            for(let i=0;i<16;i++) p+=chars[Math.floor(Math.random()*chars.length)];
+            document.getElementById('generatedPassword').value=p;
+            playSuccessSound();
+            showToast("🔐 Password baru dibuat");
+        }
+        async function copyGeneratedPassword() {
+            const p=document.getElementById('generatedPassword').value;
+            if(p && p!=="Klik Generate"){
+                try { await navigator.clipboard.writeText(p); showToast("📋 Password disalin"); }
+                catch(e){ alert("Clipboard tidak tersedia di browser ini."); }
+            }
+        }
+
+        // 6. Counter
+        function updateTextCounter() {
+            const t=document.getElementById('counterText').value;
+            const words=t.trim()?t.trim().split(/\s+/).length:0;
+            const chars=t.length;
+            const sentences=t.split(/[.!?]+/).filter(x=>x.trim()).length;
+            document.getElementById('textCounterResult').innerText=`${words} kata • ${chars} karakter • ${sentences} kalimat`;
+        }
+
+        // 7. Color studio
+        function applyCustomColor(color) {
+            changeThemeColor(color, false);
+            document.getElementById('colorCode').innerText=color.toUpperCase();
+            saveUserData();
+            showToast(`🎨 Aksen ${color.toUpperCase()}`);
+        }
+
+        // 8. Browser notifications
+        async function requestBrowserNotification() {
+            if(!('Notification' in window)) return alert("Browser ini tidak mendukung notifikasi.");
+            const p=await Notification.requestPermission();
+            showToast(p==='granted' ? "🔔 Notifikasi diizinkan" : "Notifikasi belum diizinkan");
+        }
+        function sendBrowserNotification() {
+            if(!('Notification' in window)) return alert("Browser tidak mendukung notifikasi.");
+            if(Notification.permission!=='granted') return requestBrowserNotification();
+            new Notification("Awan Ultimate Pro", {body:"Notifikasi dashboard berhasil! 🚀"});
+            playSuccessSound();
+        }
+
+        // 9. Export / Import
+        function exportDashboardData() {
+            const data = {
+                version: 1, exportedAt: new Date().toISOString(), activeUser,
+                userData: JSON.parse(localStorage.getItem(`userData_${activeUser}`)||"{}"),
+                quickNotes: localStorage.getItem(`quickNotes_${activeUser}`)||"",
+                soundEnabled, soundVolume,
+                lightMode: document.body.classList.contains('light-mode')
+            };
+            const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+            const a=document.createElement('a');
+            a.href=URL.createObjectURL(blob);
+            a.download=`dashboard-backup-${activeUser||'user'}.json`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            playSuccessSound();
+            showToast("💾 Backup berhasil diexport");
+        }
+
+        function importDashboardData(event) {
+            const file=event.target.files?.[0];
+            if(!file) return;
+            const reader=new FileReader();
+            reader.onload=()=>{
+                try{
+                    const data=JSON.parse(reader.result);
+                    if(data.userData) localStorage.setItem(`userData_${activeUser}`,JSON.stringify(data.userData));
+                    if(typeof data.quickNotes==='string') localStorage.setItem(`quickNotes_${activeUser}`,data.quickNotes);
+                    if(typeof data.soundEnabled==='boolean') {
+                        soundEnabled=data.soundEnabled;
+                        localStorage.setItem('dashboardSound',soundEnabled?'on':'off');
+                    }
+                    if(typeof data.soundVolume==='number') {
+                        soundVolume=data.soundVolume;
+                        localStorage.setItem('dashboardVolume',soundVolume);
+                    }
+                    playSuccessSound();
+                    showToast("✅ Backup berhasil diimport. Memuat ulang...");
+                    setTimeout(()=>location.reload(),900);
+                }catch(e){ playErrorSound(); alert("File JSON tidak valid."); }
+            };
+            reader.readAsText(file);
+        }
+
+        // 10. Keyboard shortcuts
+        function showShortcutHelp() {
+            alert("SHORTCUT DASHBOARD\\n\\nCtrl + K = Fokus pencarian\\nAlt + 1 = Beranda\\nAlt + 2 = Task\\nAlt + 3 = Utilitas\\nAlt + 0 = 10 Fitur Tambahan\\nSpace = Lompat T-Rex saat game aktif");
+        }
+        document.addEventListener('keydown', e=>{
+            if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){
+                e.preventDefault();
+                document.getElementById('globalSearchInput')?.focus();
+            }
+            if(e.altKey){
+                const map={'1':'beranda','2':'aktivitas','3':'utilitas','0':'fiturtambahan'};
+                if(map[e.key]){
+                    e.preventDefault();
+                    const btn=[...document.querySelectorAll('.nav-links button')].find(b=>b.getAttribute('onclick')?.includes(`'${map[e.key]}'`));
+                    switchTab(map[e.key],btn);
+                    playTone(760,.05,'sine',.06);
+                }
+            }
+        });
+
+        // Ganti fungsi musik yang sebelumnya hanya toast menjadi audio Web Audio.
+        window.toggleMusicPlayer = function() {
+            isMusicPlaying = !isMusicPlaying;
+            if (isMusicPlaying) {
+                getAudioContext();
+                startAmbientMusic();
+                showToast("🎵 Musik Cyberpunk aktif");
+            } else {
+                stopAmbientMusic();
+                showToast("🎵 Musik ambient dijeda");
+            }
+        };
+
+        let musicNodes=[];
+        let musicLoopTimer = null;
+        let musicStepTimer = null;
+        let musicStep = 0;
+        let musicMaster = null;
+
+        function startAmbientMusic() {
+            stopAmbientMusic();
+
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            musicMaster = ctx.createGain();
+            musicMaster.gain.value = 0.065 * soundVolume;
+            musicMaster.connect(ctx.destination);
+
+            musicStep = 0;
+
+            // Mulai lagu segera setelah tombol musik ditekan.
+            playSongStep();
+
+            // 16 langkah = 1 bar, tempo 112 BPM.
+            const stepMs = (60 / 112 / 4) * 1000;
+            musicStepTimer = setInterval(playSongStep, stepMs);
+
+            showToast("🎵 Musik Cyberpunk aktif");
+        }
+
+        function stopAmbientMusic() {
+            if (musicLoopTimer) {
+                clearInterval(musicLoopTimer);
+                musicLoopTimer = null;
+            }
+            if (musicStepTimer) {
+                clearInterval(musicStepTimer);
+                musicStepTimer = null;
+            }
+
+            musicNodes.forEach(n => {
+                try { if (n.stop) n.stop(); } catch(e) {}
+                try { n.disconnect(); } catch(e) {}
+            });
+            musicNodes = [];
+
+            if (musicMaster) {
+                try { musicMaster.disconnect(); } catch(e) {}
+                musicMaster = null;
+            }
+        }
+
+        function synthNote(freq, duration, type='sine', vol=.12, delay=0) {
+            const ctx = getAudioContext();
+            if (!ctx || !musicMaster) return;
+
+            const now = ctx.currentTime + delay;
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+
+            o.type = type;
+            o.frequency.setValueAtTime(freq, now);
+
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(Math.max(.001, vol * soundVolume), now + .012);
+            g.gain.exponentialRampToValueAtTime(.0001, now + duration);
+
+            o.connect(g);
+            g.connect(musicMaster);
+            o.start(now);
+            o.stop(now + duration + .02);
+
+            musicNodes.push(o, g);
+        }
+
+        function kick() {
+            const ctx = getAudioContext();
+            if (!ctx || !musicMaster) return;
+
+            const now = ctx.currentTime;
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+
+            o.type = 'sine';
+            o.frequency.setValueAtTime(140, now);
+            o.frequency.exponentialRampToValueAtTime(45, now + .12);
+
+            g.gain.setValueAtTime(.22 * soundVolume, now);
+            g.gain.exponentialRampToValueAtTime(.001, now + .14);
+
+            o.connect(g);
+            g.connect(musicMaster);
+            o.start(now);
+            o.stop(now + .15);
+
+            musicNodes.push(o, g);
+        }
+
+        function snare() {
+            const ctx = getAudioContext();
+            if (!ctx || !musicMaster) return;
+
+            const buffer = ctx.createBuffer(1, ctx.sampleRate * .08, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2);
+            }
+
+            const src = ctx.createBufferSource();
+            const filter = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+
+            filter.type = 'highpass';
+            filter.frequency.value = 1200;
+            g.gain.value = .10 * soundVolume;
+
+            src.buffer = buffer;
+            src.connect(filter);
+            filter.connect(g);
+            g.connect(musicMaster);
+            src.start();
+
+            musicNodes.push(src, filter, g);
+        }
+
+        function hiHat() {
+            const ctx = getAudioContext();
+            if (!ctx || !musicMaster) return;
+
+            const buffer = ctx.createBuffer(1, ctx.sampleRate * .035, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
+            }
+
+            const src = ctx.createBufferSource();
+            const filter = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+
+            filter.type = 'highpass';
+            filter.frequency.value = 6500;
+            g.gain.value = .045 * soundVolume;
+
+            src.buffer = buffer;
+            src.connect(filter);
+            filter.connect(g);
+            g.connect(musicMaster);
+            src.start();
+
+            musicNodes.push(src, filter, g);
+        }
+
+        function playSongStep() {
+            if (!isMusicPlaying) return;
+
+            const s = musicStep % 16;
+
+            // Drum pattern
+            if ([0, 4, 8, 12].includes(s)) kick();
+            if ([4, 12].includes(s)) snare();
+            if (s % 2 === 0) hiHat();
+
+            // Bassline: A minor / F / C / G
+            const bass = [
+                55, 55, 55, 55,
+                43.65, 43.65, 43.65, 43.65,
+                65.41, 65.41, 65.41, 65.41,
+                49, 49, 49, 49
+            ];
+            synthNote(bass[s], .18, 'sawtooth', .075);
+
+            // Chord stabs
+            const chordNotes = [
+                [220, 261.63, 329.63],
+                [174.61, 220, 261.63],
+                [261.63, 329.63, 392],
+                [196, 246.94, 293.66]
+            ];
+            if ([0, 4, 8, 12].includes(s)) {
+                const chord = chordNotes[Math.floor(s / 4)];
+                chord.forEach((n, i) => synthNote(n, .42, 'triangle', .035, i * .012));
+            }
+
+            // Melodi utama
+            const melody = [
+                440, 523.25, 659.25, 523.25,
+                440, 392, 349.23, 392,
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 523.25, 440, 392
+            ];
+            if (s % 2 === 0) {
+                synthNote(melody[s], .20, 'square', .045);
+            }
+
+            musicStep++;
+        }
+
+
+        // Inisialisasi setting tambahan
+        if(localStorage.getItem('lightMode')==='on') document.body.classList.add('light-mode');
+        setTimeout(updateSoundUI, 0);
+        setTimeout(renderCustomCountdown, 0);
+
+        // Inisialisasi awal cek akun
+        checkAuthSession();
+    </script>
+</body>
+</html>
